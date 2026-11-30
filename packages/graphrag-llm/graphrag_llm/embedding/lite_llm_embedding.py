@@ -3,7 +3,7 @@
 
 """LLMEmbedding based on litellm."""
 
-from typing import TYPE_CHECKING, Any, Unpack
+from typing import TYPE_CHECKING, Any, Unpack, cast
 
 import litellm
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -190,7 +190,7 @@ def _create_base_embeddings(
         new_args: dict[str, Any] = {**base_args, **kwargs}
         model_config.validate_provider_auth_args(new_args)
 
-        response = litellm.embedding(**new_args)
+        response = cast("litellm.EmbeddingResponse", litellm.embedding(**new_args))
         return _convert_embedding_response(response, new_args["model"])
 
     async def _base_embedding_async(**kwargs: Any) -> LLMEmbeddingResponse:
