@@ -1,0 +1,4 @@
+{
+  "type": "patch",
+  "description": "Dependency sweep: litellm 1.110.2, refresh lockfile, migrate ruff TCH selector to TC"
+}
