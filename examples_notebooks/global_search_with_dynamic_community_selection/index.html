@@ -2765,7 +2765,7 @@ Traceback (most recent call last):
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 80, in _metrics_middleware_async
     response = await async_middleware(**kwargs)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 292, in _base_completion_async
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 298, in _base_completion_async
     response = await litellm.acompletion(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^
         **new_args,
@@ -3016,14 +3016,14 @@ During handling of the above exception, another exception occurred:
 <span class="ansi-green-fg">     81</span> end_time = time.time()
 <span class="ansi-green-fg">     83</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> metrics <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py:292</span>, in <span class="ansi-cyan-fg">_create_base_completions.&lt;locals&gt;._base_completion_async</span><span class="ansi-blue-fg">(**kwargs)</span>
-<span class="ansi-green-fg">    289</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> json_object <span class="ansi-bold" style="color: rgb(175,0,255)">and</span> <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">response_format</span><span class="ansi-yellow-fg">"</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(175,0,255)">in</span> new_args:
-<span class="ansi-green-fg">    290</span>     new_args[<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">response_format</span><span class="ansi-yellow-fg">"</span>] = {<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">type</span><span class="ansi-yellow-fg">"</span>: <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">json_object</span><span class="ansi-yellow-fg">"</span>}
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">292</span> response = <span class="ansi-bold" style="color: rgb(0,135,0)">await</span> litellm.acompletion(
-<span class="ansi-green-fg">    293</span>     **new_args,
-<span class="ansi-green-fg">    294</span> )
-<span class="ansi-green-fg">    295</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> <span style="color: rgb(0,135,0)">isinstance</span>(response, ModelResponse):
-<span class="ansi-green-fg">    296</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> LLMCompletionResponse(**response.model_dump())
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py:298</span>, in <span class="ansi-cyan-fg">_create_base_completions.&lt;locals&gt;._base_completion_async</span><span class="ansi-blue-fg">(**kwargs)</span>
+<span class="ansi-green-fg">    295</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> json_object <span class="ansi-bold" style="color: rgb(175,0,255)">and</span> <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">response_format</span><span class="ansi-yellow-fg">"</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(175,0,255)">in</span> new_args:
+<span class="ansi-green-fg">    296</span>     new_args[<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">response_format</span><span class="ansi-yellow-fg">"</span>] = {<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">type</span><span class="ansi-yellow-fg">"</span>: <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">json_object</span><span class="ansi-yellow-fg">"</span>}
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">298</span> response = <span class="ansi-bold" style="color: rgb(0,135,0)">await</span> litellm.acompletion(
+<span class="ansi-green-fg">    299</span>     **new_args,
+<span class="ansi-green-fg">    300</span> )
+<span class="ansi-green-fg">    301</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> <span style="color: rgb(0,135,0)">isinstance</span>(response, ModelResponse):
+<span class="ansi-green-fg">    302</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> LLMCompletionResponse(**response.model_dump())
 
 <span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/.venv/lib/python3.13/site-packages/litellm/chat_completions/dispatch.py:129</span>, in <span class="ansi-cyan-fg">acompletion</span><span class="ansi-blue-fg">(*args, **kwargs)</span>
 <span class="ansi-green-fg">    127</span> <span class="ansi-bold" style="color: rgb(0,135,0)">async</span> <span class="ansi-bold" style="color: rgb(0,135,0)">def</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-blue-fg">acompletion</span>(*args: <span style="color: rgb(0,135,0)">object</span>, **kwargs: <span style="color: rgb(0,135,0)">object</span>) -&gt; ChatResult:  <span style="color: rgb(95,135,135)"># kwargs-ok: preserve the public call shape</span>
@@ -3188,7 +3188,7 @@ Traceback (most recent call last):
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 80, in _metrics_middleware_async
     response = await async_middleware(**kwargs)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 292, in _base_completion_async
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 298, in _base_completion_async
     response = await litellm.acompletion(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^
         **new_args,
@@ -3294,7 +3294,7 @@ Traceback (most recent call last):
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 80, in _metrics_middleware_async
     response = await async_middleware(**kwargs)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 292, in _base_completion_async
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 298, in _base_completion_async
     response = await litellm.acompletion(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^
         **new_args,
@@ -3400,7 +3400,7 @@ Traceback (most recent call last):
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 80, in _metrics_middleware_async
     response = await async_middleware(**kwargs)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 292, in _base_completion_async
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 298, in _base_completion_async
     response = await litellm.acompletion(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^
         **new_args,
@@ -3506,7 +3506,7 @@ Traceback (most recent call last):
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 80, in _metrics_middleware_async
     response = await async_middleware(**kwargs)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 292, in _base_completion_async
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 298, in _base_completion_async
     response = await litellm.acompletion(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^
         **new_args,
@@ -3612,7 +3612,7 @@ Traceback (most recent call last):
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 80, in _metrics_middleware_async
     response = await async_middleware(**kwargs)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 292, in _base_completion_async
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 298, in _base_completion_async
     response = await litellm.acompletion(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^
         **new_args,
@@ -3718,7 +3718,7 @@ Traceback (most recent call last):
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 80, in _metrics_middleware_async
     response = await async_middleware(**kwargs)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 292, in _base_completion_async
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/completion/lite_llm_completion.py", line 298, in _base_completion_async
     response = await litellm.acompletion(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^
         **new_args,

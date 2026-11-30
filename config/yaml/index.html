@@ -1820,7 +1820,7 @@
 <li><code>api_key</code> <strong>str|None</strong> - The OpenAI API key to use.</li>
 <li><code>api_base</code> <strong>str|None</strong> - The API base url to use.</li>
 <li><code>api_version</code> <strong>str|None</strong> - The API version.</li>
-<li><code>auth_method</code> <strong>api_key|azure_managed_identity</strong> - Indicate how you want to authenticate requests.</li>
+<li><code>auth_method</code> <strong>api_key|azure_managed_identity|provider</strong> - Indicate how you want to authenticate requests. <code>provider</code> delegates authentication to the LiteLLM provider; omit <code>api_key</code> and any credential overrides. See <a href="../models/#provider-managed-authentication">provider-managed authentication</a>.</li>
 <li><code>azure_deployment_name</code> <strong>str|None</strong> - The deployment name to use if your model is hosted on Azure. Note that if your deployment name on Azure matches the model name, this is unnecessary.</li>
 <li>retry <strong>RetryConfig|None</strong> - Retry settings. default=<code>None</code>, no retries.</li>
 <li>type <strong>exponential_backoff|immediate</strong> - Type of retry approach. default=<code>exponential_backoff</code></li>

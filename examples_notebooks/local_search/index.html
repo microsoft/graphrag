@@ -3632,7 +3632,7 @@ Traceback (most recent call last):
     result = sync_middleware(**kwargs)
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 56, in _metrics_middleware
     response = sync_middleware(**kwargs)
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py", line 188, in _base_embedding
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py", line 193, in _base_embedding
     response = cast("litellm.EmbeddingResponse", litellm.embedding(**new_args))
                                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
   File "/home/runner/work/graphrag/graphrag/.venv/lib/python3.13/site-packages/litellm/embeddings/dispatch.py", line 77, in embedding
@@ -3867,11 +3867,11 @@ During handling of the above exception, another exception occurred:
 <span class="ansi-green-fg">     57</span> end_time = time.time()
 <span class="ansi-green-fg">     59</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> metrics <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py:188</span>, in <span class="ansi-cyan-fg">_create_base_embeddings.&lt;locals&gt;._base_embedding</span><span class="ansi-blue-fg">(**kwargs)</span>
-<span class="ansi-green-fg">    185</span> kwargs.pop(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">metrics</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>)  <span style="color: rgb(95,135,135)"># Remove metrics if present</span>
-<span class="ansi-green-fg">    186</span> new_args: <span style="color: rgb(0,135,0)">dict</span>[<span style="color: rgb(0,135,0)">str</span>, Any] = {**base_args, **kwargs}
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">188</span> response = cast(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">litellm.EmbeddingResponse</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-black-fg ansi-yellow-bg">litellm</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">embedding</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">new_args</span><span class="ansi-black-fg ansi-yellow-bg">)</span>)
-<span class="ansi-green-fg">    189</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> LLMEmbeddingResponse(**response.model_dump())
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py:193</span>, in <span class="ansi-cyan-fg">_create_base_embeddings.&lt;locals&gt;._base_embedding</span><span class="ansi-blue-fg">(**kwargs)</span>
+<span class="ansi-green-fg">    190</span> new_args: <span style="color: rgb(0,135,0)">dict</span>[<span style="color: rgb(0,135,0)">str</span>, Any] = {**base_args, **kwargs}
+<span class="ansi-green-fg">    191</span> model_config.validate_provider_auth_args(new_args)
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">193</span> response = cast(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">litellm.EmbeddingResponse</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-black-fg ansi-yellow-bg">litellm</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">embedding</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">new_args</span><span class="ansi-black-fg ansi-yellow-bg">)</span>)
+<span class="ansi-green-fg">    194</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> _convert_embedding_response(response, new_args[<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">model</span><span class="ansi-yellow-fg">"</span>])
 
 <span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/.venv/lib/python3.13/site-packages/litellm/embeddings/dispatch.py:77</span>, in <span class="ansi-cyan-fg">embedding</span><span class="ansi-blue-fg">(*args, **kwargs)</span>
 <span class="ansi-green-fg">     75</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> _FLAG.requested(kwargs):
@@ -4078,7 +4078,7 @@ Traceback (most recent call last):
     result = sync_middleware(**kwargs)
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 56, in _metrics_middleware
     response = sync_middleware(**kwargs)
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py", line 188, in _base_embedding
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py", line 193, in _base_embedding
     response = cast("litellm.EmbeddingResponse", litellm.embedding(**new_args))
                                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
   File "/home/runner/work/graphrag/graphrag/.venv/lib/python3.13/site-packages/litellm/embeddings/dispatch.py", line 77, in embedding
@@ -4314,11 +4314,11 @@ During handling of the above exception, another exception occurred:
 <span class="ansi-green-fg">     57</span> end_time = time.time()
 <span class="ansi-green-fg">     59</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> metrics <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py:188</span>, in <span class="ansi-cyan-fg">_create_base_embeddings.&lt;locals&gt;._base_embedding</span><span class="ansi-blue-fg">(**kwargs)</span>
-<span class="ansi-green-fg">    185</span> kwargs.pop(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">metrics</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>)  <span style="color: rgb(95,135,135)"># Remove metrics if present</span>
-<span class="ansi-green-fg">    186</span> new_args: <span style="color: rgb(0,135,0)">dict</span>[<span style="color: rgb(0,135,0)">str</span>, Any] = {**base_args, **kwargs}
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">188</span> response = cast(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">litellm.EmbeddingResponse</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-black-fg ansi-yellow-bg">litellm</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">embedding</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">new_args</span><span class="ansi-black-fg ansi-yellow-bg">)</span>)
-<span class="ansi-green-fg">    189</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> LLMEmbeddingResponse(**response.model_dump())
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py:193</span>, in <span class="ansi-cyan-fg">_create_base_embeddings.&lt;locals&gt;._base_embedding</span><span class="ansi-blue-fg">(**kwargs)</span>
+<span class="ansi-green-fg">    190</span> new_args: <span style="color: rgb(0,135,0)">dict</span>[<span style="color: rgb(0,135,0)">str</span>, Any] = {**base_args, **kwargs}
+<span class="ansi-green-fg">    191</span> model_config.validate_provider_auth_args(new_args)
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">193</span> response = cast(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">litellm.EmbeddingResponse</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-black-fg ansi-yellow-bg">litellm</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">embedding</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">new_args</span><span class="ansi-black-fg ansi-yellow-bg">)</span>)
+<span class="ansi-green-fg">    194</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> _convert_embedding_response(response, new_args[<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">model</span><span class="ansi-yellow-fg">"</span>])
 
 <span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/.venv/lib/python3.13/site-packages/litellm/embeddings/dispatch.py:77</span>, in <span class="ansi-cyan-fg">embedding</span><span class="ansi-blue-fg">(*args, **kwargs)</span>
 <span class="ansi-green-fg">     75</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> _FLAG.requested(kwargs):
@@ -4840,7 +4840,7 @@ Traceback (most recent call last):
     result = sync_middleware(**kwargs)
   File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/middleware/with_metrics.py", line 56, in _metrics_middleware
     response = sync_middleware(**kwargs)
-  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py", line 188, in _base_embedding
+  File "/home/runner/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py", line 193, in _base_embedding
     response = cast("litellm.EmbeddingResponse", litellm.embedding(**new_args))
                                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
   File "/home/runner/work/graphrag/graphrag/.venv/lib/python3.13/site-packages/litellm/embeddings/dispatch.py", line 77, in embedding
@@ -5085,11 +5085,11 @@ During handling of the above exception, another exception occurred:
 <span class="ansi-green-fg">     57</span> end_time = time.time()
 <span class="ansi-green-fg">     59</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> metrics <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py:188</span>, in <span class="ansi-cyan-fg">_create_base_embeddings.&lt;locals&gt;._base_embedding</span><span class="ansi-blue-fg">(**kwargs)</span>
-<span class="ansi-green-fg">    185</span> kwargs.pop(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">metrics</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>)  <span style="color: rgb(95,135,135)"># Remove metrics if present</span>
-<span class="ansi-green-fg">    186</span> new_args: <span style="color: rgb(0,135,0)">dict</span>[<span style="color: rgb(0,135,0)">str</span>, Any] = {**base_args, **kwargs}
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">188</span> response = cast(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">litellm.EmbeddingResponse</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-black-fg ansi-yellow-bg">litellm</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">embedding</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">new_args</span><span class="ansi-black-fg ansi-yellow-bg">)</span>)
-<span class="ansi-green-fg">    189</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> LLMEmbeddingResponse(**response.model_dump())
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/packages/graphrag-llm/graphrag_llm/embedding/lite_llm_embedding.py:193</span>, in <span class="ansi-cyan-fg">_create_base_embeddings.&lt;locals&gt;._base_embedding</span><span class="ansi-blue-fg">(**kwargs)</span>
+<span class="ansi-green-fg">    190</span> new_args: <span style="color: rgb(0,135,0)">dict</span>[<span style="color: rgb(0,135,0)">str</span>, Any] = {**base_args, **kwargs}
+<span class="ansi-green-fg">    191</span> model_config.validate_provider_auth_args(new_args)
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">193</span> response = cast(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">litellm.EmbeddingResponse</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-black-fg ansi-yellow-bg">litellm</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">embedding</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">new_args</span><span class="ansi-black-fg ansi-yellow-bg">)</span>)
+<span class="ansi-green-fg">    194</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> _convert_embedding_response(response, new_args[<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">model</span><span class="ansi-yellow-fg">"</span>])
 
 <span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/work/graphrag/graphrag/.venv/lib/python3.13/site-packages/litellm/embeddings/dispatch.py:77</span>, in <span class="ansi-cyan-fg">embedding</span><span class="ansi-blue-fg">(*args, **kwargs)</span>
 <span class="ansi-green-fg">     75</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> _FLAG.requested(kwargs):
