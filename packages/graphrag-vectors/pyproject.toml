@@ -35,7 +35,7 @@ dependencies = [
     "azure-identity~=1.27",
     "azure-search-documents~=12.1",
     "graphrag-common==3.3.0",
-    "lancedb~=0.41.0",
+    "lancedb>=0.41,<0.43",
     "numpy~=2.4",
     "pyarrow~=26.0",
     "pydantic~=2.14",
