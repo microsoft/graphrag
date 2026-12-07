@@ -63,7 +63,7 @@ dependencies = [
     "textblob~=0.20",
     "tqdm~=4.70",
     "typing-extensions~=4.16",
-    "typer~=0.28",
+    "typer~=0.29",
 ]
 
 [project.scripts]
