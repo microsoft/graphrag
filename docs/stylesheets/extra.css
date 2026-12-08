@@ -3,6 +3,7 @@
     --md-code-hl-color: #3772d9;
     --md-code-hl-comment-color: #6b6b6b;
     --md-code-hl-operator-color: #6b6b6b;
+    --md-code-hl-variable-color: #6b6b6b;
     --md-footer-fg-color--light: #ffffff;
     --md-footer-fg-color--lighter: #ffffff;
 }
@@ -26,4 +27,77 @@
 
 .md-typeset a {
     text-decoration: underline;
+}
+
+[data-md-color-scheme="slate"] .md-typeset {
+    --md-typeset-a-color: #7da7ff;
+}
+
+[data-md-color-scheme] .md-content .jupyter-wrapper {
+    --jp-cell-prompt-not-active-opacity: 1;
+    --jp-cell-prompt-not-active-font-color: var(--md-code-hl-comment-color);
+    --jp-mirror-editor-comment-color: var(--md-code-hl-comment-color);
+    --jp-mirror-editor-operator-color: var(--md-code-hl-operator-color);
+    --jp-mirror-editor-number-color: var(--md-code-hl-number-color);
+}
+
+[data-md-color-scheme="default"] .md-content .jupyter-wrapper {
+    --graphrag-ansi-red: #a31515;
+    --graphrag-ansi-green: #17652d;
+    --graphrag-ansi-yellow: #735000;
+    --graphrag-ansi-blue: #164e9b;
+    --graphrag-ansi-cyan: #08636b;
+    --graphrag-ansi-magenta: #752b8c;
+    --graphrag-ansi-comment: #5c6268;
+}
+
+[data-md-color-scheme="slate"] .md-content .jupyter-wrapper {
+    --graphrag-ansi-red: #ffaaa5;
+    --graphrag-ansi-green: #a6e3a1;
+    --graphrag-ansi-yellow: #f9e2af;
+    --graphrag-ansi-blue: #a6c8ff;
+    --graphrag-ansi-cyan: #89dceb;
+    --graphrag-ansi-magenta: #e2b4ff;
+    --graphrag-ansi-comment: #c4c7cf;
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText pre .ansi-red-fg {
+    color: var(--graphrag-ansi-red);
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText pre .ansi-green-fg {
+    color: var(--graphrag-ansi-green);
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText pre .ansi-yellow-fg {
+    color: var(--graphrag-ansi-yellow);
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText pre .ansi-blue-fg {
+    color: var(--graphrag-ansi-blue);
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText pre .ansi-cyan-fg {
+    color: var(--graphrag-ansi-cyan);
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText pre .ansi-magenta-fg {
+    color: var(--graphrag-ansi-magenta);
+}
+
+/* IPython also emits inline RGB colors for syntax in tracebacks. */
+.md-content .jupyter-wrapper .jp-RenderedText [style*="color: rgb(215,95,95)"] {
+    color: var(--graphrag-ansi-red) !important;
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText [style*="color: rgb(0,135,0)"] {
+    color: var(--graphrag-ansi-green) !important;
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText [style*="color: rgb(175,0,255)"] {
+    color: var(--graphrag-ansi-magenta) !important;
+}
+
+.md-content .jupyter-wrapper .jp-RenderedText [style*="color: rgb(95,135,135)"] {
+    color: var(--graphrag-ansi-comment) !important;
 }
