@@ -94,6 +94,10 @@
     color: var(--graphrag-ansi-green) !important;
 }
 
+.md-content .jupyter-wrapper .jp-RenderedText [style*="color: rgb(175,95,0)"] {
+    color: var(--graphrag-ansi-yellow) !important;
+}
+
 .md-content .jupyter-wrapper .jp-RenderedText [style*="color: rgb(175,0,255)"] {
     color: var(--graphrag-ansi-magenta) !important;
 }
