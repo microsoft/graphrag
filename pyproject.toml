@@ -25,7 +25,7 @@ requires-python = ">=3.11,<3.14"
 
 [dependency-groups]
 dev = [
-    "coverage~=7.17",
+    "coverage~=7.18",
     "deptry~=0.25",
     "ipykernel~=7.4",
     "jupyter~=1.1",
@@ -38,11 +38,11 @@ dev = [
     "poethepoet~=0.49",
     "pyright~=1.1",
     "pytest~=9.2",
-    "pytest-asyncio~=1.4",
+    "pytest-asyncio~=1.5",
     "pytest-dotenv~=0.5",
     "pytest-timeout~=2.5",
     "ruff~=0.17",
-    "semversioner~=3.0",
+    "semversioner~=3.1",
     "update-toml~=0.2",
     "pytest-xdist[psutil]~=3.8.0",
 ]
@@ -198,7 +198,7 @@ select = [
     "PTH",
     "RUF",
     "B",
-    "TCH",
+    "TC",
     "DTZ",
     "PYI",
     "PT",
@@ -233,7 +233,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "D", "ANN", "T201", "ASYNC", "ARG", "PTH", "TRY"]
-"graphrag/index/config/*" = ["TCH"]
+"graphrag/index/config/*" = ["TC"]
 "*.ipynb" = ["T201", "S101", "PT015", "B011", "CPY001", "SLF001", "DTZ005"]
 
 [tool.ruff.lint.flake8-builtins]
