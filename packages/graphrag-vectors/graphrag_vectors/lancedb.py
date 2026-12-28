@@ -36,7 +36,7 @@ class LanceDBVectorStore(VectorStore):
         """Connect to the vector storage."""
         self.db_connection = lancedb.connect(self.db_uri)
 
-        if self.index_name and self.index_name in self.db_connection.table_names():
+        if self.index_name and self.db_connection.table_exists([self.index_name]):
             self.document_collection = self.db_connection.open_table(self.index_name)
 
     def create_index(self) -> None:
