@@ -33,7 +33,7 @@ dependencies = [
     "graphrag-common==3.3.0",
     "graphrag-storage==3.3.0",
     "pydantic~=2.14",
-    "markitdown[pdf]~=0.1.9",
+    "markitdown[pdf]~=0.1.10",
     "pyarrow>=14.0.0"
 ]
 
