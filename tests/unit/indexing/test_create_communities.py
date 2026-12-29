@@ -510,7 +510,9 @@ class TestLccFiltering:
             seed=42,
         )
         assert len(result) >= 1
-        all_entity_ids = {eid for _, row in result.iterrows() for eid in row["entity_ids"]}
+        all_entity_ids = {
+            eid for _, row in result.iterrows() for eid in row["entity_ids"]
+        }
         assert all_entity_ids == {"e1", "e2", "e3"}
 
 

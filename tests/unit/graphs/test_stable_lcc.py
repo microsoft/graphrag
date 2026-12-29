@@ -8,6 +8,7 @@ from pathlib import Path
 
 import networkx as nx
 import pandas as pd
+import pytest
 from graphrag.graphs.stable_lcc import stable_lcc
 from pandas.testing import assert_frame_equal
 
@@ -125,6 +126,25 @@ def test_mixed_case_nodes_survive_lcc():
     result = stable_lcc(rels)
     all_nodes = set(result["source"]).union(result["target"])
     assert all_nodes == {"Alice", "Bob", "FooBar"}
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("Alice", "ALICE"),
+        ("A &amp; B", "A & B"),
+        (" node ", "node"),
+    ],
+)
+def test_similar_names_are_not_merged(first, second):
+    """Labels differing only by case, HTML escaping or whitespace stay distinct."""
+    rels = _make_relationships(
+        (first, "hub", 1.0),
+        (second, "hub", 1.0),
+    )
+    result = stable_lcc(rels)
+    assert set(result["source"]).union(result["target"]) == {first, second, "hub"}
+    assert len(result) == 2
 
 
 # ---------------------------------------------------------------------------
