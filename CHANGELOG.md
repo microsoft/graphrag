@@ -1,6 +1,36 @@
 # Changelog
 Note: version releases in the 0.x.y range may introduce breaking changes.
 
+## 3.3.0
+
+- minor: Add bulk cache reads with bounded, connection-reusing SQLite queries.
+
+## 3.2.0
+
+- minor: Add a concurrency-safe SQLite cache provider.
+- patch: Fix broken doc links and doc string parameter mismatches.
+- patch: Update dependencies to latest versions (dependency sweep).
+- patch: Update dependencies to latest versions (dependency sweep).
+- patch: Update dependencies to latest versions.
+
+## 3.1.2
+
+- patch: Change default package feed index.
+- patch: Fix doc string parameters.
+- patch: Preserve caller event loops in synchronous LLM cache middleware.
+- patch: Update dependencies to latest versions (dependency sweep).
+
+## 3.1.1
+
+- patch: Bump dependencies.
+- patch: Fix #2265 - Fail fast when document vector length mismatches the configured vector_size.
+- patch: Fix #2330 - Add explicit return type annotations for batched() and chunk_text() generators.
+- patch: Fix #2389 - Loosen service_tier type to str | None to allow for more flexibility in service tier representation.
+- patch: Fix .strip call - resolves #2381
+- patch: Fix 2170 - cannot release un-acquired lock in Blob logger
+- patch: Fix JSONL input loader to skip blank lines and ignore invalid JSON rows
+- patch: Fix logging bug.
+
 ## 3.1.0
 
 - minor: Native CosmosTableProvider with namespace partitioning, transactional batch writes, and simplified AzureCosmosStorage.
@@ -41,7 +71,7 @@ Note: version releases in the 0.x.y range may introduce breaking changes.
 - patch: Add filtering, timestamp explosion, insert/count/remove/update operations to vector store API. Add top-level vector_size config to VectorStoreConfig.
 - patch: add csv table smoke tests
 - patch: add manual release instructions
-- patch: add streamming to the two first workflows
+- patch: add streaming to the two first workflows
 - patch: add support for cosmosdb output
 - patch: create_communities streaming
 - patch: create_final_documents streaming
@@ -127,7 +157,7 @@ Note: version releases in the 0.x.y range may introduce breaking changes.
 - minor: Remove Dynamic Max Retries support. Refactor typer typing in cli interface
 - minor: Update fnllm to latest. Update default graphrag configuration
 - patch: A few fixes and enhancements for better reuse and flow.
-- patch: Add full llm response to LLM PRovider output
+- patch: Add full llm response to LLM Provider output
 - patch: Fix Drift Reduce Response for non streaming calls
 - patch: Fix global search prompt to include missing formatting key
 - patch: Upgrade pyarrow dependency to >=17.0.0 to fix CVE-2024-52338
@@ -154,7 +184,7 @@ Note: version releases in the 0.x.y range may introduce breaking changes.
 ## 2.1.0
 
 - minor: Add support for JSON input files.
-- minor: Updated the prompt tunning client to support csv-metadata injection and updated output file types to match the new naming convention.
+- minor: Updated the prompt tuning client to support csv-metadata injection and updated output file types to match the new naming convention.
 - patch: Add check for custom model types while config loading
 - patch: Adds general-purpose pipeline run state object.
 
@@ -260,7 +290,7 @@ Note: version releases in the 0.x.y range may introduce breaking changes.
 ## 0.5.0
 
 - minor: Data model changes.
-- patch: Add Parquet as part of the default emitters when not pressent
+- patch: Add Parquet as part of the default emitters when not present
 - patch: Centralized prompts and export all for easier injection.
 - patch: Cleanup of artifact outputs/schemas.
 - patch: Config and docs updates.
@@ -320,7 +350,7 @@ Note: version releases in the 0.x.y range may introduce breaking changes.
 - patch: Optimize Create Base Documents subflow
 - patch: Optimize text unit relationship count
 - patch: Perf optimizations in map_query_to_entities()
-- patch: Remove aggregate_df from final coomunities and final text units
+- patch: Remove aggregate_df from final communities and final text units
 - patch: Remove duplicated relationships and nodes
 - patch: Remove unused column from final entities
 - patch: Reorganized api,reporter,callback code into separate components. Defined debug profiles.
@@ -411,7 +441,7 @@ Note: version releases in the 0.x.y range may introduce breaking changes.
 ## 0.2.2
 
 - patch: Add a check if there is no community record added in local search context
-- patch: Add sepparate workflow for Python Tests
+- patch: Add separate workflow for Python Tests
 - patch: Docs updates
 - patch: Run smoke tests on 4o
 

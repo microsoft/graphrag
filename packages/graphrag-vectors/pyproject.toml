@@ -1,6 +1,6 @@
 [project]
 name = "graphrag-vectors"
-version = "3.1.0"
+version = "3.3.0"
 description = "GraphRAG vector store package."
 authors = [
     {name = "Alonso Guevara Fernández", email = "alonsog@microsoft.com"},
@@ -30,15 +30,15 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "azure-core~=1.32",
-    "azure-cosmos~=4.9",
-    "azure-identity~=1.25",
-    "azure-search-documents~=11.6",
-    "graphrag-common==3.1.0",
-    "lancedb~=0.24.1",
-    "numpy~=2.1",
-    "pyarrow~=22.0",
-    "pydantic~=2.10",
+    "azure-core~=1.41",
+    "azure-cosmos~=4.17",
+    "azure-identity~=1.27",
+    "azure-search-documents~=12.1",
+    "graphrag-common==3.3.0",
+    "lancedb~=0.41.0",
+    "numpy~=2.4",
+    "pyarrow~=26.0",
+    "pydantic~=2.14",
 ]
 
 [project.urls]

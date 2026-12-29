@@ -1,6 +1,6 @@
 [project]
 name = "graphrag-llm"
-version = "3.1.0"
+version = "3.3.0"
 description = "GraphRAG LLM package."
 authors = [
     {name = "Alonso Guevara Fernández", email = "alonsog@microsoft.com"},
@@ -32,14 +32,18 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "azure-identity~=1.25",
-    "graphrag-cache==3.1.0",
-    "graphrag-common==3.1.0",
+    "azure-identity~=1.27",
+    # fastapi is required for litellm tool calling. https://github.com/BerriAI/litellm/issues/32993
+    "fastapi>=0.136.3,<1.0",
+    "graphrag-cache==3.3.0",
+    "graphrag-common==3.3.0",
     "jinja2~=3.1",
-    "litellm==1.86.2",
+    "litellm==1.109.1",
     "nest-asyncio2~=1.7",
-    "pydantic~=2.10",
-    "typing-extensions~=4.12"
+    # orjson is required for litellm tool calling. https://github.com/BerriAI/litellm/issues/32993
+    "orjson>=3.11.6,<4.0",
+    "pydantic~=2.14",
+    "typing-extensions~=4.16",
 ]
 
 [project.urls]

@@ -28,6 +28,65 @@ embedding_models:
 
 See [Detailed Configuration](yaml.md) for more details on configuration. [View LiteLLM basic usage](https://docs.litellm.ai/docs/#basic-usage) for details on how models are called (The `model_provider` is the portion prior to `/` while the `model` is the portion following the `/`).
 
+## Provider-managed Authentication
+
+Some LiteLLM providers manage their own authentication instead of accepting an API key.
+Set `auth_method: provider` explicitly for these providers, for both completion and
+embedding models. For example, LiteLLM's `github_copilot` provider supports:
+
+```yaml
+completion_models:
+  default_completion_model:
+    type: litellm
+    model_provider: github_copilot
+    model: gpt-4o
+    auth_method: provider
+
+embedding_models:
+  default_embedding_model:
+    type: litellm
+    model_provider: github_copilot
+    model: text-embedding-3-small
+    auth_method: provider
+```
+
+Use model identifiers available to your provider and account. Model availability,
+embedding dimensions, and structured-output support must meet your workflow's requirements.
+If LiteLLM has no pricing metadata for a model, GraphRAG records token and request
+usage, logs a warning, and omits unavailable cost metrics rather than treating them as zero.
+If an embedding response omits its model identifier, GraphRAG uses the model
+identifier sent in that request; any model identifier returned by the provider is preserved.
+All inference still goes through GraphRAG -> LiteLLM -> the provider API.
+LiteLLM owns device-flow login, credential caching, refresh, and HTTP transport.
+An initial request can require interactive login; provision the LiteLLM provider's
+authentication before running unattended jobs. GraphRAG does not manage or copy tokens.
+
+For GitHub Copilot, run this interactively from the repository root with your `uv`
+environment already prepared:
+
+```shell
+uv run --no-sync python -u -c "from litellm.llms.github_copilot.authenticator import Authenticator; Authenticator().get_api_key(); print('LiteLLM Copilot authentication succeeded.')"
+```
+
+Complete the displayed device login in your browser using your Copilot-enabled account.
+LiteLLM caches the credentials for subsequent chat and embedding requests. This login
+is separate from signing in to GitHub Copilot CLI. See the upstream
+[LiteLLM GitHub Copilot documentation](https://docs.litellm.ai/docs/providers/github_copilot)
+for authentication details.
+
+Remove `api_key` entirely, including `${GRAPHRAG_API_KEY}` placeholders from generated
+settings. Provider mode rejects an explicitly configured key (even an empty string),
+`api_key`, `api_token`, `azure_ad_token`, or `azure_ad_token_provider` overrides in
+`call_args` or per-call arguments, and authentication headers in `headers` or
+`extra_headers`. Non-authentication headers and normal generation arguments remain
+available. GraphRAG omits its API-key argument and does not create an Azure credential.
+This does not disable environment variables or credential stores used internally by
+LiteLLM; use the intended provider's documented authentication setup.
+
+The default `auth_method: api_key` still requires a nonempty key.
+`auth_method: azure_managed_identity` remains the Azure authentication option.
+Provider mode does not imply that every LiteLLM provider supports keyless authentication.
+
 ## Model Selection Considerations
 
 GraphRAG has been most thoroughly tested with the gpt-4 series of models from OpenAI, including gpt-4 gpt-4-turbo, gpt-4o, and gpt-4o-mini. Our [arXiv paper](https://arxiv.org/abs/2404.16130), for example, performed quality evaluation using gpt-4-turbo. As stated above, non-OpenAI models are supported through the use of LiteLLM but the suite of gpt-4 series of models from OpenAI remain the most tested and supported suite of models for GraphRAG – in other words, these are the models we know best and can help resolve issues with.
@@ -37,7 +96,7 @@ Versions of GraphRAG before 2.2.0 made extensive use of `max_tokens` and `logit_
 - Previously, GraphRAG used `max_tokens` to limit responses in a few locations. This is done so that we can have predictable content sizes when building downstream context windows for summarization. We have now switched from using `max_tokens` to use a prompted approach, which is working well in our tests. We suggest using `max_tokens` in your language model config only for budgetary reasons if you want to limit consumption, and not for expected response length control. We now also support the o-series equivalent `max_completion_tokens`, but if you use this keep in mind that there may be some unknown fixed reasoning consumption amount in addition to the response tokens, so it is not a good technique for response control.
 - Previously, GraphRAG used a combination of `max_tokens` and `logit_bias` to strictly control a binary yes/no question during gleanings. This is not possible with reasoning models, so again we have switched to a prompted approach. Our tests with gpt-4o, gpt-4o-mini, and o1 show that this works consistently, but could have issues if you have an older or smaller model.
 - The o-series models are much slower and more expensive. It may be useful to use an asymmetric approach to model use in your config: you can define as many models as you like in the `models` block of your settings.yaml and reference them by key for every workflow that requires a language model. You could use gpt-4o for indexing and o1 for query, for example. Experiment to find the right balance of cost, speed, and quality for your use case.
-- The o-series models contain a form of native native chain-of-thought reasoning that is absent in the non-o-series models. GraphRAG's prompts sometimes contain CoT because it was an effective technique with the gpt-4\* series. It may be counterproductive with the o-series, so you may want to tune or even re-write large portions of the prompt templates (particularly for graph and claim extraction).
+- The o-series models contain a form of native chain-of-thought reasoning that is absent in the non-o-series models. GraphRAG's prompts sometimes contain CoT because it was an effective technique with the gpt-4\* series. It may be counterproductive with the o-series, so you may want to tune or even re-write large portions of the prompt templates (particularly for graph and claim extraction).
 
 Example config with asymmetric model use:
 
@@ -89,9 +148,11 @@ Once you have a model implementation, you need to register it with our completio
 ```python
 from graphrag_llm.completion import LLMCompletion, register_completion
 
+
 class MyCustomCompletionModel(LLMCompletion):
     ...
     # implementation
+
 
 # elsewhere...
 register_completion("my-custom-completion-model", MyCustomCompletionModel)

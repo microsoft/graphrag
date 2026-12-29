@@ -4,7 +4,7 @@
 """LLMCompletion based on litellm."""
 
 from collections.abc import AsyncIterator, Iterator
-from typing import TYPE_CHECKING, Any, Unpack
+from typing import TYPE_CHECKING, Any, Unpack, cast
 
 import litellm
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -209,12 +209,12 @@ class LiteLLMCompletion(LLMCompletion):
 
     @property
     def metrics_store(self) -> "MetricsStore":
-        """Get metrics store."""
+        """The metrics store."""
         return self._metrics_store
 
     @property
     def tokenizer(self) -> "Tokenizer":
-        """Get tokenizer."""
+        """The tokenizer."""
         return self._tokenizer
 
 
@@ -237,7 +237,11 @@ def _create_base_completions(
     base_args: dict[str, Any] = {
         "drop_params": drop_unsupported_params,
         "model": f"{model_provider}/{model}",
-        "api_key": model_config.api_key,
+        **(
+            {"api_key": model_config.api_key}
+            if model_config.auth_method != AuthMethod.Provider
+            else {}
+        ),
         "api_base": model_config.api_base,
         "api_version": model_config.api_version,
         **model_config.call_args,
@@ -255,6 +259,7 @@ def _create_base_completions(
         mock_response: str | None = kwargs.pop("mock_response", None)
         json_object: bool | None = kwargs.pop("response_format_json_object", None)
         new_args: dict[str, Any] = {**base_args, **kwargs}
+        model_config.validate_provider_auth_args(new_args)
 
         if model_config.mock_responses and mock_response is not None:
             new_args["mock_response"] = mock_response
@@ -262,8 +267,9 @@ def _create_base_completions(
         if json_object and "response_format" not in new_args:
             new_args["response_format"] = {"type": "json_object"}
 
-        response = litellm.completion(
-            **new_args,
+        response = cast(
+            "ModelResponse | litellm.CustomStreamWrapper",
+            litellm.completion(**new_args),
         )
         if isinstance(response, ModelResponse):
             return LLMCompletionResponse(**response.model_dump())
@@ -281,6 +287,7 @@ def _create_base_completions(
         mock_response: str | None = kwargs.pop("mock_response", None)
         json_object: bool | None = kwargs.pop("response_format_json_object", None)
         new_args: dict[str, Any] = {**base_args, **kwargs}
+        model_config.validate_provider_auth_args(new_args)
 
         if model_config.mock_responses and mock_response is not None:
             new_args["mock_response"] = mock_response

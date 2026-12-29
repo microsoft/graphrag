@@ -2,7 +2,7 @@
 
 ## The GraphRAG Knowledge Model
 
-The knowledge model is a specification for data outputs that conform to our data-model definition. You can find these definitions in the python/graphrag/graphrag/model folder within the GraphRAG repository. The following entity types are provided. The fields here represent the fields that are text-embedded by default.
+The knowledge model is a specification for data outputs that conform to our data-model definition. You can find these definitions in the `packages/graphrag/graphrag/data_model` folder within the GraphRAG repository. The following entity types are provided. The fields here represent the fields that are text-embedded by default.
 
 - `Document` - An input document into the system. These either represent individual rows in a CSV or individual .txt files.
 - `TextUnit` - A chunk of text to analyze. The size of these chunks, their overlap, and whether they adhere to any data boundaries may be configured below.
@@ -53,9 +53,9 @@ flowchart TB
 
 ## Phase 1: Compose TextUnits
 
-The first phase of the default-configuration workflow is to transform input documents into _TextUnits_. A _TextUnit_ is a chunk of text that is used for our graph extraction techniques. They are also used as source-references by extracted knowledge items in order to empower breadcrumbs and provenance by concepts back to their original source text.
+The first phase of the default-configuration workflow is to transform input documents into _TextUnits_. A _TextUnit_ is a chunk of text used by our graph extraction techniques. TextUnits are also referenced by extracted knowledge items, providing provenance back to the original source text.
 
-The chunk size (counted in tokens), is user-configurable. By default this is set to 1200 tokens. Larger chunks result in lower-fidelity output and less meaningful reference texts; however, using larger chunks can result in much faster processing time.
+The chunk size (counted in tokens) is user-configurable. By default, it is set to 1200 tokens. Larger chunks result in lower-fidelity output and less meaningful reference texts; however, they can result in much faster processing.
 
 ```mermaid
 ---

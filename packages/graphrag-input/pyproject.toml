@@ -1,6 +1,6 @@
 [project]
 name = "graphrag-input"
-version = "3.1.0"
+version = "3.3.0"
 description = "Input document loading utilities for GraphRAG"
 authors = [
     {name = "Alonso Guevara Fernández", email = "alonsog@microsoft.com"},
@@ -30,11 +30,10 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "graphrag-common==3.1.0",
-    "graphrag-storage==3.1.0    ",
-    "pydantic~=2.10",
-    "markitdown~=0.1.0",
-    "markitdown[pdf]",
+    "graphrag-common==3.3.0",
+    "graphrag-storage==3.3.0",
+    "pydantic~=2.14",
+    "markitdown[pdf]~=0.1.9",
     "pyarrow>=14.0.0"
 ]
 
